@@ -90,6 +90,11 @@ def main():
 
     config = Config()
     install_translator(app, config.get("ui_language", "auto"))
+    from app.appimage_setup import is_appimage, needs_setup, show_setup
+    if is_appimage() and (needs_setup() or '--setup' in sys.argv):
+        if not show_setup():
+            lock_fp.close()
+            return
     log.info("Iniciando o Baseus Presenter (Versão 2.0 Modular)...")
 
     # 3. Instanciando os Módulos (Nenhum deles sabe que os outros existem)
@@ -103,7 +108,7 @@ def main():
     updater = UpdateChecker()
 
     # Colocando um ícone provisório só pro aplicativo não ficar invisível na bandeja
-    tray.setIcon(QIcon.fromTheme("input-mouse"))
+    tray.setIcon(QIcon.fromTheme("input-mouse", settings_gui.windowIcon()))
     tray.show()
 
     # =========================================================================

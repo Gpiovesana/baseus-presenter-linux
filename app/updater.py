@@ -267,6 +267,11 @@ class UpdateChecker(QObject):
 
 def start_update_process(version_tag, autostart=None):
     """Prepara a atualização e só encerra o app quando o staging estiver pronto."""
+    from .appimage_setup import is_appimage, RELEASES
+    if is_appimage():
+        from PyQt5.QtCore import QUrl
+        from PyQt5.QtGui import QDesktopServices
+        return QDesktopServices.openUrl(QUrl(RELEASES))
     base_dir = os.path.realpath(os.path.dirname(os.path.dirname(__file__)))
     # .git também pode ser um arquivo (git worktree). Verifica ancestrais
     # para proteger projetos instalados em uma subpasta de um checkout.

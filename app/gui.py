@@ -104,11 +104,24 @@ class MainWindow(QMainWindow):
         self.btn_check_update.clicked.connect(self.manual_update_requested.emit)
         self.btn_uninstall = QPushButton(tr('Desinstalar Baseus Presenter…'))
         self.btn_uninstall.clicked.connect(self.request_uninstall)
+        from .appimage_setup import is_appimage
         try:
             validate_installation(Path(__file__).resolve().parents[1])
         except (OSError,ValueError):
             self.btn_uninstall.setEnabled(False)
             self.btn_uninstall.setToolTip(tr('Disponível apenas na versão instalada, fora de um checkout Git.'))
+        self.btn_appimage_setup = None
+        self.check_appimage_autostart = None
+        if is_appimage():
+            from .appimage_setup import show_setup, appimage_autostart_enabled
+            self.btn_appimage_setup = QPushButton(tr('Configurar AppImage…'))
+            self.btn_appimage_setup.clicked.connect(lambda: show_setup(self))
+            self.check_appimage_autostart = QCheckBox(tr('Iniciar automaticamente ao entrar no sistema'))
+            self.check_appimage_autostart.setChecked(appimage_autostart_enabled())
+            self.check_appimage_autostart.toggled.connect(self.save_appimage_autostart)
+            self.btn_uninstall.setEnabled(True)
+            self.btn_uninstall.setToolTip('')
+            self.btn_uninstall.setText(tr('Remover integração do AppImage…'))
         from .gui_layout import build_layout
         build_layout(self)
         self.populate_profiles_combo()
@@ -129,6 +142,16 @@ class MainWindow(QMainWindow):
             suffix=f'{round(value/255*100)}%' if key=='spotlight_opacity' else f'{value} px'
             label.setText(name+'   '+suffix)
         self.effects_canvas.update()
+
+    def save_appimage_autostart(self, enabled):
+        from .appimage_setup import set_appimage_autostart
+        try:
+            set_appimage_autostart(enabled)
+        except (OSError, ValueError) as error:
+            self.check_appimage_autostart.blockSignals(True)
+            self.check_appimage_autostart.setChecked(not enabled)
+            self.check_appimage_autostart.blockSignals(False)
+            QMessageBox.warning(self, tr('Não foi possível alterar o início automático'), str(error))
 
     def refresh_model_language(self):
         model=models.find_model(self.config,self.combo_models.currentData())
@@ -172,6 +195,12 @@ class MainWindow(QMainWindow):
         self.btn_check_update.setText(tr('Buscando no GitHub...') if is_checking else tr('Verificar Atualizações'))
 
     def prompt_update(self, version):
+        from .appimage_setup import is_appimage
+        if is_appimage():
+            answer = QMessageBox.question(self, tr('Atualização Disponível'),
+                tr('A versão {0} foi lançada. Abrir a página oficial para baixar o novo AppImage?\n\nDepois de baixá-lo, abra o novo arquivo e use Configurar AppImage para atualizar o atalho. O aplicativo atual continuará aberto.', version),
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+            return answer == QMessageBox.Yes, None
         entry = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "autostart/baseus-presenter.desktop"
         enabled = entry.is_file()
         if enabled:
@@ -719,6 +748,17 @@ class MainWindow(QMainWindow):
 
     def request_uninstall(self):
         """Abre o aviso no terminal; o aplicativo só fecha após a confirmação."""
+        from .appimage_setup import is_appimage, remove_integration
+        if is_appimage():
+            if QMessageBox.question(self, tr('Remover integração do AppImage'),
+                    tr('Remover os atalhos e a cópia em ~/Applications?\n\nConfigurações, modelos, regras USB e extensão GNOME serão preservados. O arquivo baixado originalmente pode ser apagado manualmente.'),
+                    QMessageBox.Yes | QMessageBox.No, QMessageBox.No) == QMessageBox.Yes:
+                try:
+                    remove_integration()
+                    qApp.quit()
+                except (OSError, ValueError) as error:
+                    QMessageBox.warning(self, tr('Não foi possível remover a integração'), str(error))
+            return
         if getattr(self, "_uninstall_pending", False):
             return
         target = Path(__file__).resolve().parents[1]

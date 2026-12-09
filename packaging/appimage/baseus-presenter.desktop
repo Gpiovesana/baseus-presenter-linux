@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Baseus Presenter
+Comment=Presentation tools — X11; experimental Wayland on GNOME 46
+Comment[pt]=Ferramentas de apresentação — X11; Wayland experimental no GNOME 46
+Exec=baseus-presenter
+Icon=baseus-presenter
+Terminal=false
+Categories=Utility;

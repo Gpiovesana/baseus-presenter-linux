@@ -1240,5 +1240,167 @@ Deseja baixar? (Aprox. 30MB)</translation>
       <source>Volume −</source>
       <translation>Volume −</translation>
     </message>
+    <message>
+      <source>A configuração USB não foi concluída ou a autenticação foi cancelada. Tente novamente.</source>
+      <translation>A configuração USB não foi concluída ou a autenticação foi cancelada. Tente novamente.</translation>
+    </message>
+    <message>
+      <source>A versão {0} foi lançada. Abrir a página oficial para baixar o novo AppImage?
+
+Depois de baixá-lo, abra o novo arquivo e use Configurar AppImage para atualizar o atalho. O aplicativo atual continuará aberto.</source>
+      <translation>A versão {0} foi lançada. Abrir a página oficial para baixar o novo AppImage?
+
+Depois de baixá-lo, abra o novo arquivo e use Configurar AppImage para atualizar o atalho. O aplicativo atual continuará aberto.</translation>
+    </message>
+    <message>
+      <source>Abrir sem configurar</source>
+      <translation>Abrir sem configurar</translation>
+    </message>
+    <message>
+      <source>Acesso USB configurado. Reconecte o receptor Baseus.</source>
+      <translation>Acesso USB configurado. Reconecte o receptor Baseus.</translation>
+    </message>
+    <message>
+      <source>Adicionar ao menu e guardar uma cópia em ~/Applications</source>
+      <translation>Adicionar ao menu e guardar uma cópia em ~/Applications</translation>
+    </message>
+    <message>
+      <source>Aguardando autenticação para configurar o acesso USB…</source>
+      <translation>Aguardando autenticação para configurar o acesso USB…</translation>
+    </message>
+    <message>
+      <source>Autenticação gráfica indisponível. Instale o polkit e um agente de autenticação da sua distribuição.</source>
+      <translation>Autenticação gráfica indisponível. Instale o polkit e um agente de autenticação da sua distribuição.</translation>
+    </message>
+    <message>
+      <source>Bem-vindo ao Baseus Presenter</source>
+      <translation>Bem-vindo ao Baseus Presenter</translation>
+    </message>
+    <message>
+      <source>Configurar AppImage…</source>
+      <translation>Configurar AppImage…</translation>
+    </message>
+    <message>
+      <source>Configurar Baseus Presenter — AppImage</source>
+      <translation>Configurar Baseus Presenter — AppImage</translation>
+    </message>
+    <message>
+      <source>Configurar acesso USB ao passador (pede autenticação administrativa)</source>
+      <translation>Configurar acesso USB ao passador (pede autenticação administrativa)</translation>
+    </message>
+    <message>
+      <source>Configurar e abrir</source>
+      <translation>Configurar e abrir</translation>
+    </message>
+    <message>
+      <source>Esta sessão não tem suporte confirmado. Em Wayland, os efeitos requerem GNOME 46 (experimental). Use uma sessão X11 para outros ambientes.</source>
+      <translation>Esta sessão não tem suporte confirmado. Em Wayland, os efeitos requerem GNOME 46 (experimental). Use uma sessão X11 para outros ambientes.</translation>
+    </message>
+    <message>
+      <source>Existe um início automático da instalação anterior. Desative-o nas configurações da sessão antes de habilitar o AppImage.</source>
+      <translation>Existe um início automático da instalação anterior. Desative-o nas configurações da sessão antes de habilitar o AppImage.</translation>
+    </message>
+    <message>
+      <source>Iniciar automaticamente ao entrar no sistema</source>
+      <translation>Iniciar automaticamente ao entrar no sistema</translation>
+    </message>
+    <message>
+      <source>Integração GNOME</source>
+      <translation>Integração GNOME</translation>
+    </message>
+    <message>
+      <source>Não foi possível remover a integração</source>
+      <translation>Não foi possível remover a integração</translation>
+    </message>
+    <message>
+      <source>O AppImage instalado foi modificado. Remova o arquivo manualmente para preservá-lo.</source>
+      <translation>O AppImage instalado foi modificado. Remova o arquivo manualmente para preservá-lo.</translation>
+    </message>
+    <message>
+      <source>O destino contém um arquivo que não foi criado por este assistente: {0}</source>
+      <translation>O destino contém um arquivo que não foi criado por este assistente: {0}</translation>
+    </message>
+    <message>
+      <source>O destino não pode ser um link simbólico: {0}</source>
+      <translation>O destino não pode ser um link simbólico: {0}</translation>
+    </message>
+    <message>
+      <source>Remover integração do AppImage</source>
+      <translation>Remover integração do AppImage</translation>
+    </message>
+    <message>
+      <source>Remover integração do AppImage…</source>
+      <translation>Remover integração do AppImage…</translation>
+    </message>
+    <message>
+      <source>Remover os atalhos e a cópia em ~/Applications?
+
+Configurações, modelos, regras USB e extensão GNOME serão preservados. O arquivo baixado originalmente pode ser apagado manualmente.</source>
+      <translation>Remover os atalhos e a cópia em ~/Applications?
+
+Configurações, modelos, regras USB e extensão GNOME serão preservados. O arquivo baixado originalmente pode ser apagado manualmente.</translation>
+    </message>
+    <message>
+      <source>Suas configurações e modelos existentes serão preservados.</source>
+      <translation>Suas configurações e modelos existentes serão preservados.</translation>
+    </message>
+    <message>
+      <source>Wayland com GNOME 46: suporte experimental. A extensão pode exigir sair e entrar na sessão.</source>
+      <translation>Wayland com GNOME 46: suporte experimental. A extensão pode exigir sair e entrar na sessão.</translation>
+    </message>
+    <message>
+      <source>X11: compatível com diversas distribuições Linux, conforme os requisitos do pacote.</source>
+      <translation>X11: compatível com diversas distribuições Linux, conforme os requisitos do pacote.</translation>
+    </message>
+    <message>
+      <source>X11: diversas distribuições Linux, conforme os requisitos do pacote.
+Wayland: somente GNOME 46, com suporte experimental.</source>
+      <translation>X11: diversas distribuições Linux, conforme os requisitos do pacote.
+Wayland: somente GNOME 46, com suporte experimental.</translation>
+    </message>
+    <message>
+      <source>Configurando o AppImage… Se solicitado, autorize o acesso USB na janela de autenticação.</source>
+      <translation>Configurando o AppImage… Se solicitado, autorize o acesso USB na janela de autenticação.</translation>
+    </message>
+    <message>
+      <source>Configuração do AppImage</source>
+      <translation>Configuração do AppImage</translation>
+    </message>
+    <message>
+      <source>Faltam componentes do sistema e não foi possível identificar um gerenciador compatível. O aplicativo não alterou os pacotes instalados.</source>
+      <translation>Faltam componentes do sistema e não foi possível identificar um gerenciador compatível. O aplicativo não alterou os pacotes instalados.</translation>
+    </message>
+    <message>
+      <source>Não foi possível alterar o início automático</source>
+      <translation>Não foi possível alterar o início automático</translation>
+    </message>
+    <message>
+      <source>Não foi possível preparar o acesso USB. Detalhes do sistema:
+
+{0}</source>
+      <translation>Não foi possível preparar o acesso USB. Detalhes do sistema:
+
+{0}</translation>
+    </message>
+    <message>
+      <source>O acesso USB e o atalho são preparados automaticamente. A autenticação só é solicitada quando necessária.</source>
+      <translation>O acesso USB e o atalho são preparados automaticamente. A autenticação só é solicitada quando necessária.</translation>
+    </message>
+    <message>
+      <source>Preparando Baseus Presenter — AppImage</source>
+      <translation>Preparando Baseus Presenter — AppImage</translation>
+    </message>
+    <message>
+      <source>Preparando automaticamente o acesso USB e o atalho. A senha será solicitada somente se forem necessárias permissões administrativas.</source>
+      <translation>Preparando automaticamente o acesso USB e o atalho. A senha será solicitada somente se forem necessárias permissões administrativas.</translation>
+    </message>
+    <message>
+      <source>Preparando seu Baseus Presenter</source>
+      <translation>Preparando seu Baseus Presenter</translation>
+    </message>
+    <message>
+      <source>Tentar novamente</source>
+      <translation>Tentar novamente</translation>
+    </message>
   </context>
 </TS>

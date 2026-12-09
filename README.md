@@ -13,6 +13,11 @@
 
 > A interface está disponível em português e inglês, com detecção automática do idioma do sistema e funcionamento offline.
 
+> **AppImage em preparação:** pacote autocontido com configuração gráfica de USB,
+> menu e início automático. X11 em diversas distribuições, conforme requisitos e
+> testes do pacote; Wayland experimental somente no **GNOME 46**.
+> Veja [uso, build e limites](packaging/appimage/README.md). A instalação por script continua disponível.
+
 
 # Baseus Presenter para Linux 🚀
 
@@ -171,6 +176,11 @@ Sugestões, issues e pull requests são muito bem-vindos! Sinta-se à vontade pa
 # 🇺🇸 English
 
 > The interface is available in Portuguese and English, with automatic system language detection and offline operation.
+
+> **AppImage in preparation:** self-contained package with graphical USB setup,
+> menu integration and optional automatic startup. X11 across various distributions,
+> subject to package requirements and testing; experimental Wayland on **GNOME 46 only**.
+> See [usage, build and limitations](packaging/appimage/README.md). The script installer remains available.
 # Baseus Presenter for Linux 🚀
 
 An unofficial open-source software that unlocks and expands all features of the Baseus Orange Dot AI slide presenter on Linux. Built with PyQt5, this project transforms your presenter into a complete tool for teachers, speakers, and content creators, bringing visual tools, offline voice transcription, and real-time simultaneous translation.

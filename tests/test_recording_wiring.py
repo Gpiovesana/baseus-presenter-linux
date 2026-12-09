@@ -8,6 +8,7 @@ from unittest import mock
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PyQt5.QtWidgets import QApplication
+from PyQt5.QtGui import QIcon
 import baseus_app
 from app.audio import AudioThread
 from app.config import Config, DEFAULT_CONFIG
@@ -70,6 +71,7 @@ class TestRecordingWiring(unittest.TestCase):
                  mock.patch.object(audio, "start"), \
                  mock.patch.object(overlay, "show"):
                 app_type.return_value.exec_.side_effect = exercise
+                gui_type.return_value.windowIcon.return_value = QIcon()
                 with self.assertRaises(SystemExit) as result:
                     baseus_app.main()
                 self.assertEqual(result.exception.code, 0)

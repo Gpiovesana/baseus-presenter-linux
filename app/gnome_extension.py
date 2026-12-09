@@ -71,6 +71,11 @@ def prepare_wayland_extension():
     if 'gnome' not in os.environ.get('XDG_CURRENT_DESKTOP', '').lower():
         return tr('Os efeitos Wayland requerem GNOME 46. A navegação de slides continua disponível.')
     def run(args):
+        import sys
+        if getattr(sys, 'frozen', False):
+            from .appimage_setup import system_environment
+            return subprocess.run(args, capture_output=True, text=True, timeout=5,
+                                  env=system_environment())
         return subprocess.run(args, capture_output=True, text=True, timeout=5)
     try:
         version = run(['gnome-shell', '--version'])

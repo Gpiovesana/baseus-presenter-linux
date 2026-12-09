@@ -169,7 +169,13 @@ QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: trans
     frame,box=card(tr('Versão e atualizações'),tr('Confira novas versões e a opção de inicialização automática.'))
     from .updater import read_local_version
     box.addWidget(text(tr('Versão do código: {0}',read_local_version())));box.addWidget(w.btn_check_update)
-    box.addWidget(text(tr('A inicialização automática é escolhida na instalação ou na confirmação de uma atualização.'),'muted'));main.addWidget(frame)
+    if w.btn_appimage_setup is not None:
+        box.addWidget(w.btn_appimage_setup)
+        box.addWidget(w.check_appimage_autostart)
+        box.addWidget(text(tr('O acesso USB e o atalho são preparados automaticamente. A autenticação só é solicitada quando necessária.'),'muted'))
+    else:
+        box.addWidget(text(tr('A inicialização automática é escolhida na instalação ou na confirmação de uma atualização.'),'muted'))
+    main.addWidget(frame)
     frame,box=card(tr('Desinstalação'),tr('Disponível no aplicativo instalado. Requer confirmação explícita.'))
     w.btn_uninstall.setStyleSheet('color: #f4b9b9; border-color: #865252;')
     box.addWidget(w.btn_uninstall);main.addWidget(frame);main.addStretch();details.addStretch();w.pages.addWidget(root)

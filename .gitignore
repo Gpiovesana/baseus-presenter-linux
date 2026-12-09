@@ -58,3 +58,7 @@ docs/
 
 # Modelos 3D em desenvolvimento, ainda fora da distribuição
 design/baseus-3d/
+
+# Local AppImage build outputs
+build/
+dist/
